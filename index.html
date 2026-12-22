@@ -145,6 +145,32 @@
   .card.placeholder:hover{transform:none}
   .links{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:.9rem;font-weight:600}
 
+  /* projet mis en avant avec galerie */
+  .feature{
+    display:grid;grid-template-columns:1fr;gap:26px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:18px;
+  }
+  .feature .shots{min-width:0}
+  .shot-main{
+    display:block;aspect-ratio:1200/640;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:#000;
+  }
+  .shot-main img{display:block;width:100%;height:100%;object-fit:contain}
+  .shot-cap{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin:10px 0 12px;min-height:1.2em}
+  .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+  .thumb{
+    padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;
+    cursor:pointer;opacity:.6;aspect-ratio:16/9;transition:opacity .15s;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+  .thumb:hover{opacity:1}
+  .thumb.active{opacity:1;border-color:var(--accent);box-shadow:0 0 0 2px rgba(139,124,255,.35)}
+  .thumb:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+  .feature .info h3{font-size:1.35rem;margin:6px 0 10px;line-height:1.25}
+  .feature .info p{color:var(--muted)}
+  .feature .info ul{font-size:.93rem;margin:12px 0 14px;columns:2;column-gap:36px}
+  .feature .info li{break-inside:avoid}
+
   /* compétences */
   .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .skill-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
@@ -174,6 +200,9 @@
     .grid,.edu{grid-template-columns:1fr}
     .skills{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr}
+    .feature{padding:18px}
+    .thumbs{grid-template-columns:repeat(4,1fr)}
+    .feature .info ul{columns:1}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -366,6 +395,104 @@
       <!-- À FAIRE : remplace le lien GitHub ci-dessus par le lien direct de chaque dépôt, dans les cartes, quand ils existent. -->
 
       <h3 class="group-title spaced"><span class="fr">// développement web &amp; mobile</span><span class="en">// web &amp; mobile development</span></h3>
+
+      <!-- ===== YASSFIX : application Windows (C# / .NET) ===== -->
+      <article class="feature" data-name="Yassfix">
+        <div class="shots">
+          <a class="shot-main" id="yf-link" href="images/yassfix-dashboard.webp" target="_blank" rel="noopener">
+            <img id="yf-main" src="images/yassfix-dashboard.webp" alt="Yassfix : tableau de bord en temps réel">
+          </a>
+          <p class="shot-cap"><span class="fr" id="yf-cap-fr">Tableau de bord en temps réel</span><span class="en" id="yf-cap-en">Real-time dashboard</span></p>
+          <div class="thumbs" role="group" aria-label="Captures d'écran / Screenshots">
+            <button type="button" class="thumb active" data-src="images/yassfix-dashboard.webp" data-fr="Tableau de bord en temps réel" data-en="Real-time dashboard"><img src="images/yassfix-dashboard.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-login.webp" data-fr="Écran de connexion" data-en="Login screen"><img src="images/yassfix-login.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-nouvelle-reparation.webp" data-fr="Création d'un ticket de réparation" data-en="Creating a repair ticket"><img src="images/yassfix-nouvelle-reparation.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-inventaire.webp" data-fr="Inventaire avec marges et alertes de stock" data-en="Inventory with margins and stock alerts"><img src="images/yassfix-inventaire.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-caisse.webp" data-fr="Caisse avec scan de code-barres" data-en="Point of sale with barcode scanning"><img src="images/yassfix-caisse.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-historique.webp" data-fr="Historique des transactions et clôture du jour" data-en="Transaction history and end-of-day closing"><img src="images/yassfix-historique.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-notes-personnel.webp" data-fr="Notes et consignes du personnel" data-en="Staff notes and instructions"><img src="images/yassfix-notes-personnel.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-clients.webp" data-fr="Gestion de la clientèle" data-en="Customer management"><img src="images/yassfix-clients.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-catalogue.webp" data-fr="Catalogue de produits et accessoires" data-en="Product and accessories catalogue"><img src="images/yassfix-catalogue.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-tickets.webp" data-fr="Réglage des tickets et des étiquettes code-barres" data-en="Ticket and barcode label settings"><img src="images/yassfix-tickets.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/yassfix-parametres.webp" data-fr="Paramètres : utilisateurs, thème et langue" data-en="Settings: users, theme and language"><img src="images/yassfix-parametres.webp" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="info">
+          <span class="year"><span class="fr">Application Windows · v1.0</span><span class="en">Windows application · v1.0</span></span>
+          <h3><span class="fr">Yassfix : gestion d'atelier de réparation</span><span class="en">Yassfix: repair shop management</span></h3>
+          <p class="fr">Application de bureau développée en C# et .NET pour gérer un atelier de réparation, de la prise en charge de l'appareil à l'encaissement.</p>
+          <p class="en">Desktop application built with C# and .NET to run a repair shop, from device intake to payment.</p>
+          <ul class="fr">
+            <li>Tickets de réparation (client, appareil, problème, prix estimé) avec impression</li>
+            <li>Tableau de bord : réparations en attente, en cours, terminées, valeur du stock</li>
+            <li>Stock et catalogue : prix d'achat et de vente, marge, alertes de rupture</li>
+            <li>Caisse avec scan de code-barres, remises, espèces, carte ou virement</li>
+            <li>Historique des transactions, journal de caisse et clôture du jour</li>
+            <li>Clients, notes du personnel, comptes utilisateurs, thème sombre ou clair, français et anglais</li>
+          </ul>
+          <ul class="en">
+            <li>Repair tickets (customer, device, issue, estimated price) with printing</li>
+            <li>Dashboard: pending, in-progress and completed repairs, stock value</li>
+            <li>Stock and catalogue: purchase and sale prices, margin, out-of-stock alerts</li>
+            <li>Point of sale with barcode scanning, discounts, cash, card or transfer</li>
+            <li>Transaction history, cash journal and end-of-day closing</li>
+            <li>Customers, staff notes, user accounts, dark or light theme, French and English</li>
+          </ul>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Windows</span><span class="tag">Point of sale</span></div>
+          <!-- À FAIRE : si le code est sur GitHub, ajoute ici :
+          <div class="links"><a href="https://github.com/yassine-abouzia-dev/NOM-DU-DEPOT" target="_blank" rel="noopener">Code</a></div>
+          -->
+        </div>
+      </article>
+
+      <!-- ===== GENIUS ACADEMY : site web + plateforme interne (C# / ASP.NET Core) ===== -->
+      <article class="feature" data-name="Genius Academy">
+        <div class="shots">
+          <a class="shot-main" href="images/genius-site-accueil.webp" target="_blank" rel="noopener">
+            <img src="images/genius-site-accueil.webp" alt="Genius Academy : site public bilingue">
+          </a>
+          <p class="shot-cap"><span class="fr">Site public bilingue (arabe affiché, version française disponible)</span><span class="en">Public bilingual site (Arabic shown, French available)</span></p>
+          <div class="thumbs" role="group" aria-label="Captures d'écran / Screenshots">
+            <button type="button" class="thumb active" data-src="images/genius-site-accueil.webp" data-fr="Site public bilingue (arabe affiché, version française disponible)" data-en="Public bilingual site (Arabic shown, French available)"><img src="images/genius-site-accueil.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/genius-site-services.webp" data-fr="Les trois services et la bannière de la société" data-en="The three services and the company banner"><img src="images/genius-site-services.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/genius-site-videos.webp" data-fr="Vidéos de présentation et chiffres clés" data-en="Presentation videos and key figures"><img src="images/genius-site-videos.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/genius-dashboard.webp" data-fr="Plateforme interne : tableau de bord de la caisse (montants masqués)" data-en="Internal platform: cash dashboard (figures hidden)"><img src="images/genius-dashboard.webp" alt="" loading="lazy"></button>
+            <button type="button" class="thumb" data-src="images/genius-visual-studio.webp" data-fr="Structure du projet dans Visual Studio (ASP.NET Core, pages Razor)" data-en="Project structure in Visual Studio (ASP.NET Core, Razor pages)"><img src="images/genius-visual-studio.webp" alt="" loading="lazy"></button>
+          </div>
+        </div>
+        <div class="info">
+          <span class="year"><span class="fr">Site web &amp; plateforme interne · ASP.NET Core</span><span class="en">Website &amp; internal platform · ASP.NET Core</span></span>
+          <h3><span class="fr">Genius Academy : site web et plateforme de gestion</span><span class="en">Genius Academy: website and management platform</span></h3>
+          <p class="fr">Site web bilingue (français et arabe, avec affichage de droite à gauche) et plateforme interne de gestion, développés en C# et .NET pour une société qui accompagne des étudiants marocains vers l'Espagne.</p>
+          <p class="en">Bilingual website (French and Arabic, with right-to-left display) and internal management platform, built with C# and .NET for a company that helps Moroccan students study in Spain.</p>
+          <ul class="fr">
+            <li>Site public en français et en arabe, avec bascule du sens d'écriture et mémorisation de la langue</li>
+            <li>Présentation des trois services (Master Pro, changement de statut, études de langue), vidéos et contact WhatsApp</li>
+            <li>Une page dédiée par service : inscription aux études en Espagne, changement de statut, Master Pro</li>
+            <li>Lecteur vidéo : une seule vidéo à la fois est lue</li>
+            <li>Plateforme interne : tableau de bord de la caisse du jour (entrées, sorties, inscriptions, visiteurs), statistiques annuelles et recherche globale</li>
+            <li>Connexion, espace apprenant et gestion des vidéos par un administrateur</li>
+          </ul>
+          <ul class="en">
+            <li>Public site in French and Arabic, with writing-direction switch and remembered language</li>
+            <li>Presentation of the three services (Master Pro, status change, language study), videos and WhatsApp contact</li>
+            <li>One dedicated page per service: study registration in Spain, status change, Master Pro</li>
+            <li>Video player: only one video plays at a time</li>
+            <li>Internal platform: daily cash dashboard (income, outgoings, registrations, visitors), yearly statistics and global search</li>
+            <li>Login, learner area and video management by an administrator</li>
+          </ul>
+          <div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">Razor Pages</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span></div>
+          <div class="links">
+            <!-- Supprime ce lien si la société préfère que le site ne soit pas cité. -->
+            <a href="https://gapacademy.ma/" target="_blank" rel="noopener"><span class="fr">Voir le site</span><span class="en">Visit the site</span></a>
+          </div>
+          <p class="note">
+            <span class="fr">Les montants de la société ont été masqués sur les captures de la plateforme interne.</span>
+            <span class="en">The company's figures have been hidden on the internal platform screenshots.</span>
+          </p>
+        </div>
+      </article>
+
       <div class="grid">
 
         <!-- Cette carte « à venir » est temporaire : supprime-la dès que tu ajoutes ton premier vrai projet. -->
@@ -403,6 +530,12 @@
           <div class="chips">
             <span class="chip"><span class="fr">Développement web</span><span class="en">Web development</span></span>
             <span class="chip"><span class="fr">Développement mobile (Android)</span><span class="en">Mobile development (Android)</span></span>
+            <span class="chip">C#</span>
+            <span class="chip">.NET</span>
+            <span class="chip"><span class="fr">Applications Windows</span><span class="en">Windows applications</span></span>
+            <span class="chip">ASP.NET Core</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Bootstrap</span>
             <span class="chip">WordPress</span>
             <span class="chip">SQL</span>
             <span class="chip">Merise</span>
@@ -514,6 +647,28 @@
     b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
   });
 })();
+
+// galeries des projets : un clic sur une miniature change la capture affichée
+document.querySelectorAll('.feature').forEach(function (feature) {
+  var link = feature.querySelector('.shot-main');
+  var main = link && link.querySelector('img');
+  var capFr = feature.querySelector('.shot-cap .fr');
+  var capEn = feature.querySelector('.shot-cap .en');
+  var thumbs = feature.querySelectorAll('.thumb');
+  if (!main || !capFr || !capEn) return;
+  thumbs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      thumbs.forEach(function (x) { x.classList.remove('active'); });
+      t.classList.add('active');
+      var src = t.getAttribute('data-src');
+      main.src = src;
+      link.href = src;
+      main.alt = feature.getAttribute('data-name') + ' : ' + t.getAttribute('data-fr');
+      capFr.textContent = t.getAttribute('data-fr');
+      capEn.textContent = t.getAttribute('data-en');
+    });
+  });
+});
 </script>
 </body>
 </html>
